@@ -2,19 +2,20 @@
 
 import { Button } from "@/components/button";
 import Link from "next/link";
-import { ArrowDown, Disc } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { FaDiscord } from "react-icons/fa";
 
 import { NavItem } from "@/components/nav-item";
 
 export default function Header() {
     return (
-        <header className="mx-auto flex items-center justify-between py-4 gap-[40px] mb-5 max-w-[96%]">
+        <header className="mx-auto flex items-center justify-between py-4 gap-[40px] max-w-[96%]">
             <Link href="/" className="flex items-center">
                 <span className="font-heading text-xl font-medium">Reble</span>
             </Link>
             <div className="bg-[#1E1E1E] rounded-full border-[1px] py-[0.3rem] pl-4 pr-1">
-                <nav className="hidden items-center gap-5 flex">
-                    <div className="hidden items-center md:flex justify-end gap-5">
+                <nav className="items-center gap-5 flex">
+                    <div className="items-center md:flex justify-end gap-5">
                         <NavItem href="/home" size={0} label="Home" />
                         <NavItem href="/products" size={0} label="Products" />
                         <NavItem href="/faq" size={0} label="FAQ" />
@@ -26,16 +27,16 @@ export default function Header() {
                             <ArrowDown size={10} />
                         </div>
                         <div className="border-[1px] rounded-full py-1 flex justify-center items-center gap-1 bg-foreground text-background px-2">
-                            <Disc size={13} />
+                            <a href="/"><FaDiscord className="transition-all hover:opacity-70" size={13} /></a>
                         </div>
                     </div>
                 </nav>
             </div>
-            <div className="hidden items-center md:flex text-background">
+            <div className="items-center md:flex text-background">
                 <Button
                     size="sm"
                     asChild
-                    variant="default"
+                    variant="ghost"
                     className="text-[#FFFFFF] bg-transparent border-[1px]"
                 >
                     <Link href="#" className="cursor-pointer text-[#FFFFFF] text-[14px]">
