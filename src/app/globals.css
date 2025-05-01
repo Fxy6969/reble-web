@@ -43,7 +43,42 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
+  --animate-shiny-text: shiny-text 8s infinite;
+  @keyframes shiny-text {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+  30%, 60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+  --animate-shine: shine var(--duration) infinite linear
+;
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;}
+  50% {
+    background-position: 100% 100%;}
+  to {
+    background-position: 0% 0%;}}
+  --animate-line-shadow: line-shadow 15s linear infinite;
+  @keyframes line-shadow {
+  0% {
+    background-position: 0 0;}
+  100% {
+    background-position: 100% -100%;}}
+  --animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration) linear infinite;
+  --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration) linear infinite;
+  @keyframes infinite-ribbon {
+  0% {
+    transform: translateX(0);}
+  100% {
+    transform: translateX(-100%);}}
+  @keyframes infinite-ribbon-reverse {
+  0% {
+    transform: translateX(-100%);}
+  100% {
+    transform: translateX(0);}}}
 
 :root {
   --background: oklch(1 0 0);

@@ -24,7 +24,7 @@ const config = {
         },
         extend: {
             fontFamily: {
-                sans: ["var(--font-inter)", ...fontFamily.sans],
+                sans: ["Inter", "sans-serif"],
             },
             boxShadow: {
                 navbar_button: "rgba(234, 234, 251, 0.1) 0px -4px 12px 0px inset",

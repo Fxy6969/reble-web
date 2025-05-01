@@ -6,37 +6,31 @@ import { cn } from "@/lib/utils";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
-const fontInter = Inter({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Astria Designs",
-  description: "Bringing your ideas to life...",
+  title: "Reble",
+  description: "The best Modifications at the palm of your hand.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
-      <html
-        lang="en"
-        suppressHydrationWarning
-      >
-        <head />
-        <body className={cn("font-sans antialiased dark:bg-[#151515]",)}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem={false}
-            disableTransitionOnChange
-          >
-            <main className={`${fontInter.variable}`}>{children}</main>
-          </ThemeProvider>
-        </body>
-      </html>
-    </>
+    <html lang="en" suppressHydrationWarning className={inter.className}>
+      <body className={cn("scroll-smooth antialiased dark:bg-[#151515]")}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
   );
 }
