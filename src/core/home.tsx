@@ -8,11 +8,14 @@ import { Button } from "@/components/button";
 import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { LineShadowText } from "@/components/magicui/line-shadow-text";
 
+import { TermsDialog } from "@/components/terms-dialog";
+
 import { IoMdRocket } from "react-icons/io";
 
 export default function HomeSection() {
   return (
     <section className="relative mx-auto flex flex-col items-center justify-center bg-[#111111] rounded-[27px] bg-clip-border overflow-hidden max-w-[97%] pt-[15vh] pb-[28vh]">
+      <TermsDialog forceShow />
       <div className="relative w-full h-full">
         <div className="size-64 [filter:blur(100px)] absolute aspect-auto bg-gradient-to-r from-white  to-blue-200 mt-[550px]" />
         <div className="size-64 [filter:blur(100px)] absolute aspect-auto bg-gradient-to-r from-white  to-blue-200 ml-[1680px]" />
@@ -39,8 +42,8 @@ export default function HomeSection() {
         </LineShadowText>
       </h1>
       <p className="text-center text-muted-foreground pt-2 pb-5 max-w-sm">
-        We process, provide and advertise your products with ease, enjoy safe
-        and seamless transaction between payment methods.
+        Discover and explore the best modifications, with a safe and secure
+        transaction, from Reble.{" "}
       </p>
       <div className="grid grid-cols-2 gap-3">
         <Button
