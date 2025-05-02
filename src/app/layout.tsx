@@ -14,6 +14,26 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Reble",
   description: "The best Modifications at the palm of your hand.",
+  openGraph: {
+    title: "Reble",
+    description: "The best Modifications at the palm of your hand.",
+    url: "https://reble.store",
+    type: "website",
+    images: [
+      {
+        url: "/thumbnail.png",
+        width: 1200,
+        height: 630,
+        alt: "Reble thumbnail",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Reble",
+    description: "The best Modifications at the palm of your hand.",
+    images: ["/thumbnail.png"],
+  },
 };
 
 export default function RootLayout({
