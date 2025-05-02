@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/thumbnail.png",
+        width: 1425,
+        height: 395,
       },
     ],
   },
