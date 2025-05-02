@@ -11,7 +11,7 @@ import { StickyBanner } from "@/components/ui/sticky-banner";
 export default function Home() {
   return (
     <>
-      <div className="relative flex  w-full flex-col overflow-y-auto">
+      <div className="relative flex w-full flex-col overflow-y-auto">
         <StickyBanner className="border-b bg-[#111111]">
           <p className="text-[14px] mx-0 max-w-[90%] text-white drop-shadow-md">
             👻 Use Code <a className="font-semibold">"REBLE-LAUNCH"</a> for 20%

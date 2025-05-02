@@ -20,9 +20,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-[100] mx-auto flex items-center justify-between py-4 gap-[40px] max-w-[96%]">
+      <header className="sticky top-0 z-[100] mx-auto flex items-center justify-between py-4 gap-[40px] max-w-[96%] scale-90 md:scale-100">
         {/* Left Logo - flex-1 to match other sections */}
-        <div className="flex-1 flex justify-start">
+        <div className="hidden flex-1 md:flex justify-start">
           <Link href="/" className="flex items-center">
             <span className="font-heading text-xl font-medium">Reble</span>
           </Link>
@@ -32,7 +32,7 @@ export default function Header() {
         <div className="flex-1 flex justify-center">
           <div className="bg-[#1E1E1E] rounded-full border-[1px] py-[0.3rem] pl-4 pr-1 shadow-[...]">
             <nav className="items-center gap-5 flex">
-              <div className="items-center md:flex justify-center gap-5">
+              <div className="items-center flex justify-center gap-5">
                 <NavItem href="/home" size={0} label="Home" />
                 <NavItem href="/products" size={0} label="Products" />
                 <NavItem href="/faq" size={0} label="FAQ" />
@@ -82,7 +82,7 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="flex-1 flex justify-end">
+        <div className="hidden flex-1 md:flex justify-end">
           <div className="items-center md:flex text-background">
             <Button
               size="sm"

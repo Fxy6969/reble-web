@@ -53,7 +53,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="h-[30rem] flex items-center justify-center">
+      <div className="h-[10rem] md:h-[30rem] flex items-center justify-center">
         <TextHoverEffect text="REBLE" />
       </div>
     </div>

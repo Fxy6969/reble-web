@@ -33,7 +33,7 @@ const faqs = [
 export function FaqSection() {
   return (
     <section id="faq">
-      <div className="px-4 md:px-6 w-full py-12 md:py-24 lg:py-32">
+      <div className="px-4 md:px-6 w-full py-12 md:py-24 lg:py-32 scale-90 md:scale-100">
         <div className="text-center space-y-4 py-6 mx-auto">
           <div className="border rounded-2xl inline-flex items-center justify-center px-4 py-1 transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400">
             <AnimatedShinyText className="inline-flex items-center justify-center">

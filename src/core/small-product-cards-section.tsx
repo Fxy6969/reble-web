@@ -13,7 +13,7 @@ export default function SmallProductCardsSection() {
 
   return (
     <section className="bg-[#111111] py-10">
-      <div className="justify-center text-center items-center mb-5">
+      <div className="justify-center text-center items-center mb-5 ">
         <div className="backdrop-blur-xl border rounded-2xl inline-flex items-center justify-center px-4 py-1 transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400">
           <AnimatedShinyText className="inline-flex items-center justify-center">
             <span>What does Reble provide?</span>{" "}
@@ -24,8 +24,8 @@ export default function SmallProductCardsSection() {
         </h1>
       </div>
 
-      <div className="flex justify-center items-center">
-        <div className="grid grid-cols-3 gap-x-5 gap-y-4">
+      <div className="flex justify-center items-center scale-90 xl:scale-100">
+        <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-4">
           <div className={`${defaultStyle} bg-[url('/rust.png')]`}>
             <div className="flex justify-between items-center h-full">
               <div className="flex-col items-center justify-start h-full mt-6">
@@ -243,7 +243,7 @@ export default function SmallProductCardsSection() {
         </div>
       </div>
 
-      <div className="flex justify-center items-center text-[12px] opacity-50 mt-3">
+      <div className="flex justify-center items-center scale-90 md:scale-100 text-[12px] opacity-50 mt-3">
         <span>
           Game names and logos are trademarks of their respective owners. This
           site is not affiliated with or endorsed by any game publisher.

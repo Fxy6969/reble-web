@@ -10,7 +10,6 @@ export default function CardSection() {
   const card_style = "border-[1px] rounded-[27px] bg-[#111111] px-3 py-2";
   const blob_style =
     "border-[1px] hover:opacity-100 hover:border-white transition-all rounded-full w-[67px] h-[67px] opacity-50";
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
     <section className="justify-center mt-20 mb-20">
@@ -20,14 +19,14 @@ export default function CardSection() {
             <span>Why should you choose Reble?</span>{" "}
           </AnimatedShinyText>
         </div>
-        <h1 className="font-medium text-center md:text-5xl text-2xl pt-[2vh] pb-5 mb-2 text-balance max-w-3xl mx-auto tracking-tighter  ">
+        <h1 className="font-medium text-center md:text-5xl text-2xl pt-[2vh] pb-3 mb-2 text-balance max-w-3xl mx-auto tracking-tighter  ">
           Reasons on why we are reliable
         </h1>
       </div>
 
-      <div className="flex justify-center items-center">
+      <div className="flex-col xl:flex justify-center items-center scale-90 xl:scale-100">
         <div
-          className="grid grid-cols-3 gap-x-5 gap-y-4 w-[1200px]"
+          className="md:grid sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 md:gap-x-5 gap-y-4 xl:w-[1200px]"
           style={{
             gridTemplateRows: "265px 85px 300px",
           }}
@@ -43,7 +42,7 @@ export default function CardSection() {
             </div>
           </div>
           <div
-            className={`border-[1px] rounded-[27px] bg-[#111111] h-[260px] px-0 py-0 overflow-hidden`}
+            className={`border-[1px] rounded-[27px] bg-[#111111] my-5 md:my-0 h-[260px] px-0 py-0 overflow-hidden`}
           >
             <div className="grid justify-center items-end mt-20">
               <div className="flex justify-center w-full">
@@ -91,7 +90,7 @@ export default function CardSection() {
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-13">
+              <div className="grid grid-cols-15 lg:grid-cols-17 md:grid-cols-13">
                 {Array.from({ length: 80 }).map((_, index) => {
                   return (
                     <div
@@ -108,7 +107,7 @@ export default function CardSection() {
             </div>
           </div>
           <div
-            className={`border-[1px] rounded-[27px] bg-[#111111] h-[260px] px-0 py-0 overflow-hidden`}
+            className={`border-[1px] rounded-[27px] bg-[#111111] h-[260px] my-5 md:my-0 px-0 py-0 overflow-hidden`}
           >
             <div className="max-w-[11rem] px-5 py-4">
               <a className="font-semibold tracking-tight leading-[3rem] text-[40px] w-full">
@@ -119,7 +118,7 @@ export default function CardSection() {
             <video
               className="w-[800px] scale-[2.5] ml-[150px]"
               autoPlay
-              autoFocus
+              loop
               muted
             >
               <source
@@ -143,7 +142,7 @@ export default function CardSection() {
               backgroundImage:
                 "linear-gradient(101.34deg, #000000 -98.66%, #FFAAAA -59.52%, #7EACFF 104.64%)",
             }}
-            className={`border-[1px] rounded-[27px] px-3 py-2`}
+            className={`border-[1px] hidden xl:block rounded-[27px] px-3 py-2`}
           >
             <div className="flex justify-center items-center px-5 py-2">
               <BsShieldFillCheck size="50" />
@@ -164,7 +163,7 @@ export default function CardSection() {
                 <div className="z-10 mr-120 p-0 relative">
                   <div className="mt-2 absolute border-[1px] rounded-[20px] bg-[#212121] h-22 w-[22rem]">
                     <img
-                      className="z-10 ml-4 mt-[6px] scale-84"
+                      className="z-10 lg:ml-[-5px] ml-4 mt-[6px] scale-84 lg:scale-100"
                       alt="img"
                       src="/games.png"
                     />
@@ -195,7 +194,9 @@ export default function CardSection() {
           </div>
 
           {/* Row 3 */}
-          <div className={`${card_style} col-span-2 overflow-hidden`}>
+          <div
+            className={`${card_style} hidden xl:block col-span-2 overflow-hidden`}
+          >
             <div className="backdrop-blur-4xl w-full h-full">
               <div className="z-10 scale-85 p-0 relative">
                 <img className="absolute" src="dashboard.png" />
@@ -211,7 +212,7 @@ export default function CardSection() {
             </div>
           </div>
           <div
-            className={`border-[1px] rounded-[27px] bg-[#111111] h-[14rem] mt-19 overflow-hidden`}
+            className={`border-[1px] rounded-[27px] hidden xl:block bg-[#111111] h-[14rem] my-5 md:my-0 md:mt-19 overflow-hidden`}
           >
             <div className="z-10 ml-[17rem] scale-120 p-0 relative">
               <img className="absolute" src="image.png" />
