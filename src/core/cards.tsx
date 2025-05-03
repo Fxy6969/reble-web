@@ -116,9 +116,11 @@ export default function CardSection() {
             </div>
 
             <video
-              className="w-[800px] scale-[2.5] ml-[150px]"
+              className="w-[800px] scale-[2.5] ml-[150px] pointer-events-none"
               autoPlay
               loop
+              playsInline
+              webkit-playsinline="true"
               muted
             >
               <source

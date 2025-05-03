@@ -16,7 +16,7 @@ export default function HomeSection() {
       <TermsDialog forceShow />
       <div className="relative w-full h-full">
         <div className="size-64 [filter:blur(100px)] absolute aspect-auto bg-gradient-to-r from-white  to-blue-200 mt-[550px]" />
-        <div className="size-64 [filter:blur(100px)] absolute aspect-auto bg-gradient-to-r from-white  to-blue-200 ml-[1680px]" />
+        <div className="size-64 [filter:blur(100px)] absolute aspect-auto bg-gradient-to-r from-white  to-blue-200 ml-[550px] sm:ml-[700px] md:ml-[900px] lg:ml-[1180px] 2xl:ml-[1680px]" />
       </div>
       <div
         className={cn(
