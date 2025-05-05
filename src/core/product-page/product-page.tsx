@@ -26,6 +26,7 @@ import { IoFilterSharp } from "react-icons/io5";
 import { ProductCard, Product } from "@/components/ProductCard";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { products } from "@/core/product-page/products";
 
 export default function ProductPage() {
   const [openCategory, setOpenCategory] = useState(true);
@@ -36,7 +37,6 @@ export default function ProductPage() {
   const [priceMin, setPriceMin] = useState(0);
   const [priceMax, setPriceMax] = useState(500);
   const [sortOption, setSortOption] = useState("Relevance");
-  const [products, setProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSystem, setSelectedSystem] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -44,58 +44,6 @@ export default function ProductPage() {
   const [selectedWindows11, setSelectedWindows11] = useState(false);
   const [selectedAMD, setSelectedAMD] = useState(false);
   const [selectedIntel, setSelectedIntel] = useState(false);
-
-  useEffect(() => {
-    setProducts([
-      {
-        id: "1",
-        name: "division",
-        price: 6.99,
-        image:
-          "https://cdn.discordapp.com/attachments/1198711641789964410/1368878610278125679/image.png?ex=6819d30d&is=6818818d&hm=2630103943daa211031bc35c1fa7e44708b4dcfce8deca0c2e4e2e1aa82724dd&",
-        description: "This is a test product for development.",
-        subscriptionsCount: 4,
-        tags: ["undetected", "external", "windows"],
-        category: "Rust",
-        systems: ["win10-amd", "win11-intel"],
-      },
-      {
-        id: "2",
-        name: "Matrix",
-        price: 9.99,
-        image:
-          "https://cdn.discordapp.com/attachments/1198711641789964410/1368891841633845329/Rust-Internal.png?ex=6819df5f&is=68188ddf&hm=4f6494d86417f29424087782db82bbc8f26f194a3a5883c55119789fe464b2be&",
-        description: "This is a test product for development.",
-        subscriptionsCount: 6,
-        tags: ["undetected", "internal", "windows"],
-        category: "Rust",
-        systems: ["win10-amd", "win11-intel"],
-      },
-      {
-        id: "3",
-        name: "Disconnect",
-        price: 6.99,
-        image:
-          "https://cdn.discordapp.com/attachments/1198711641789964410/1368892380857634816/Rust-External.png?ex=6819dfe0&is=68188e60&hm=7b65ea18f77e9a9f4913c665ca20ee2441ad782ae12ab1a79fbbf1ffa6e5813b&",
-        description: "This is a test product for development.",
-        tags: ["updating", "internal", "windows"],
-        category: "Rust",
-        systems: ["win10-amd", "win11-intel"],
-      },
-      {
-        id: "4",
-        name: "Exception Spoofer",
-        price: 3.99,
-        image:
-          "https://cdn.discordapp.com/attachments/1198711641789964410/1368898419904479373/3BA620FB-1C4B-446E-B3C6-915A1AFFFDD6.png?ex=6819e580&is=68189400&hm=9f3e5e90638a1bbf42a037b6665eac7d7a44673fe150f278c64b4daf2862bc5a&",
-        description: "This is a test product for development.",
-        tags: ["undetected", "internal", "windows"],
-        category: "Spoofer",
-        systems: ["win10-amd", "win11-intel"],
-      },
-      // Add more test products if you want
-    ]);
-  }, []);
 
   // Compute category counts
   const categoryCounts = products.reduce((acc, product) => {
