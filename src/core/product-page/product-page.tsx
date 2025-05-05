@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { MdExpandMore } from "react-icons/md";
 import { useState, useEffect } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -24,16 +23,23 @@ import { CiGrid2H } from "react-icons/ci";
 import { IoGridOutline } from "react-icons/io5";
 import { IoFilterSharp } from "react-icons/io5";
 import { ProductCard, Product } from "@/components/ProductCard";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { products } from "@/core/product-page/products";
+import { Footer } from "@/core/footer";
+import { GetServerSidePropsContext } from "next";
 
-export default function ProductPage() {
+type ProductDetailPageProps = {
+  params: { [key: string]: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
+};
+
+export default function ProductPage({
+  params,
+  searchParams,
+}: ProductDetailPageProps) {
   const [openCategory, setOpenCategory] = useState(true);
   const [openPrice, setOpenPrice] = useState(true);
   const [openSystem, setOpenSystem] = useState(true);
-  const [openWindows10, setOpenWindows10] = useState(false);
-  const [openWindows11, setOpenWindows11] = useState(false);
   const [priceMin, setPriceMin] = useState(0);
   const [priceMax, setPriceMax] = useState(500);
   const [sortOption, setSortOption] = useState("Relevance");
@@ -108,387 +114,390 @@ export default function ProductPage() {
   };
 
   return (
-    <section className="relative mx-auto flex px-10 py-5">
-      <div>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Products</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <div className="mt-1">
-          <span className="text-[21px]">
-            Showing results for {filteredProducts.length} products
-          </span>
-          <div className="h-[1px] w-80 border mb-3 mt-3"></div>
-        </div>
+    <>
+      <div className="relative mx-auto flex px-10 py-5">
+        <div>
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Products</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div className="mt-1">
+            <span className="text-[21px]">
+              Showing results for {filteredProducts.length} products
+            </span>
+            <div className="h-[1px] w-80 border mb-3 mt-3"></div>
+          </div>
 
-        <div className="w-80">
-          <button
-            className="flex items-center justify-between w-full py-2 font-medium"
-            onClick={() => setOpenCategory((v) => !v)}
-          >
-            <span>Category</span>
-            <MdExpandMore
-              className={`transition-transform ${
-                openCategory ? "rotate-180" : ""
-              }`}
-              size={22}
-            />
-          </button>
-          <AnimatePresence initial={false}>
-            {openCategory && (
-              <motion.div
-                key="category-content"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
-                style={{ overflow: "hidden" }}
-              >
-                <div className="pl-1 mt-2 flex flex-col gap-1">
-                  <div className="text-xs text-muted-foreground mb-1">
-                    Games
-                  </div>
-                  <ul className="flex text-[13px] flex-col gap-1 px-3">
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Rust"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Rust")}
-                    >
-                      Rust{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Rust"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Fortnite"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Fortnite")}
-                    >
-                      Fortnite{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Fortnite"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Valorant"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Valorant")}
-                    >
-                      Valorant{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Valorant"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Apex Legends"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Apex Legends")}
-                    >
-                      Apex Legends{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Apex Legends"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Counter Strike 2"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Counter Strike 2")}
-                    >
-                      Counter Strike 2{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Counter Strike 2"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Rainbow Six Siege"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Rainbow Six Siege")}
-                    >
-                      Rainbow Six Siege{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Rainbow Six Siege"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Minecraft"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Minecraft")}
-                    >
-                      Minecraft{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Minecraft"] || 0})
-                      </span>
-                    </li>
-                    <li
-                      className={
-                        defaultStyleFilter +
-                        (selectedCategory === "Spoofer"
-                          ? " font-bold text-white"
-                          : "")
-                      }
-                      onClick={() => setSelectedCategory("Spoofer")}
-                    >
-                      Spoofer{" "}
-                      <span className="opacity-40">
-                        ({categoryCounts["Spoofer"] || 0})
-                      </span>
-                    </li>
+          <div className="w-80">
+            <button
+              className="flex items-center justify-between w-full py-2 font-medium"
+              onClick={() => setOpenCategory((v) => !v)}
+            >
+              <span>Category</span>
+              <MdExpandMore
+                className={`transition-transform ${
+                  openCategory ? "rotate-180" : ""
+                }`}
+                size={22}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openCategory && (
+                <motion.div
+                  key="category-content"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <div className="pl-1 mt-2 flex flex-col gap-1">
+                    <div className="text-xs text-muted-foreground mb-1">
+                      Games
+                    </div>
+                    <ul className="flex text-[13px] flex-col gap-1 px-3">
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Rust"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Rust")}
+                      >
+                        Rust{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Rust"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Fortnite"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Fortnite")}
+                      >
+                        Fortnite{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Fortnite"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Valorant"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Valorant")}
+                      >
+                        Valorant{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Valorant"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Apex Legends"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Apex Legends")}
+                      >
+                        Apex Legends{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Apex Legends"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Counter Strike 2"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Counter Strike 2")}
+                      >
+                        Counter Strike 2{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Counter Strike 2"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Rainbow Six Siege"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Rainbow Six Siege")}
+                      >
+                        Rainbow Six Siege{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Rainbow Six Siege"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Minecraft"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Minecraft")}
+                      >
+                        Minecraft{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Minecraft"] || 0})
+                        </span>
+                      </li>
+                      <li
+                        className={
+                          defaultStyleFilter +
+                          (selectedCategory === "Spoofer"
+                            ? " font-bold text-white"
+                            : "")
+                        }
+                        onClick={() => setSelectedCategory("Spoofer")}
+                      >
+                        Spoofer{" "}
+                        <span className="opacity-40">
+                          ({categoryCounts["Spoofer"] || 0})
+                        </span>
+                      </li>
 
-                    <Button
-                      onClick={clearFilters}
-                      variant={"outline"}
-                      className="cursor-pointer bg-[#232329] text-white border hover:bg-[#18181b] transition-colors"
-                    >
-                      Clear Filters
-                    </Button>
-                  </ul>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                      <Button
+                        onClick={clearFilters}
+                        variant={"outline"}
+                        className="cursor-pointer bg-[#232329] text-white border hover:bg-[#18181b] transition-colors"
+                      >
+                        Clear Filters
+                      </Button>
+                    </ul>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          {/* Price Filter */}
+          <div className="w-80">
+            <button
+              className="flex items-center justify-between w-full py-2 font-medium"
+              onClick={() => setOpenPrice((v) => !v)}
+            >
+              <span>Price</span>
+              <MdExpandMore
+                className={`transition-transform ${
+                  openPrice ? "rotate-180" : ""
+                }`}
+                size={22}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openPrice && (
+                <motion.div
+                  key="price-content"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <div className="mt-3 flex flex-col gap-2">
+                    <span className="text-xs mb-1">
+                      ${priceMin} - ${priceMax}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="range"
+                        min={0}
+                        max={1000}
+                        value={priceMin}
+                        onChange={(e) => setPriceMin(Number(e.target.value))}
+                        className="w-full accent-neutral-400"
+                      />
+                    </div>
+                    <div className="flex justify-between text-xs mt-1">
+                      <span>From</span>
+                      <span>To</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <Input
+                        type="text"
+                        value={priceMin}
+                        onChange={(e) => setPriceMin(Number(e.target.value))}
+                        className="w-1/2 px-2 py-1 border border-neutral-700 bg-[#232329] text-white rounded text-xs"
+                        placeholder="$100"
+                      />
+                      <Input
+                        type="text"
+                        value={priceMax}
+                        onChange={(e) => setPriceMax(Number(e.target.value))}
+                        className="w-1/2 px-2 py-1 border border-neutral-700 bg-[#232329] text-white rounded text-xs"
+                        placeholder="$500"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          {/* System Filter */}
+          <div className="w-80">
+            <button
+              className="flex items-center justify-between w-full py-2 font-medium"
+              onClick={() => setOpenSystem((v) => !v)}
+            >
+              <span>System</span>
+              <MdExpandMore
+                className={`transition-transform ${
+                  openSystem ? "rotate-180" : ""
+                }`}
+                size={22}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openSystem && (
+                <motion.div
+                  key="system-content"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <div className="pl-1 mt-2 flex flex-col gap-1">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={selectedWindows10}
+                        onChange={() => setSelectedWindows10((v) => !v)}
+                        className="accent-black"
+                      />
+                      <span className="text-sm">Windows 10</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={selectedWindows11}
+                        onChange={() => setSelectedWindows11((v) => !v)}
+                        className="accent-black"
+                      />
+                      <span className="text-sm">Windows 11</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={selectedAMD}
+                        onChange={() => setSelectedAMD((v) => !v)}
+                        className="accent-black"
+                      />
+                      <span className="text-sm">AMD</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={selectedIntel}
+                        onChange={() => setSelectedIntel((v) => !v)}
+                        className="accent-black"
+                      />
+                      <span className="text-sm">Intel</span>
+                    </label>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-        {/* Price Filter */}
-        <div className="w-80">
-          <button
-            className="flex items-center justify-between w-full py-2 font-medium"
-            onClick={() => setOpenPrice((v) => !v)}
-          >
-            <span>Price</span>
-            <MdExpandMore
-              className={`transition-transform ${
-                openPrice ? "rotate-180" : ""
-              }`}
-              size={22}
-            />
-          </button>
-          <AnimatePresence initial={false}>
-            {openPrice && (
-              <motion.div
-                key="price-content"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
-                style={{ overflow: "hidden" }}
-              >
-                <div className="mt-3 flex flex-col gap-2">
-                  <span className="text-xs mb-1">
-                    ${priceMin} - ${priceMax}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="range"
-                      min={0}
-                      max={1000}
-                      value={priceMin}
-                      onChange={(e) => setPriceMin(Number(e.target.value))}
-                      className="w-full accent-neutral-400"
-                    />
-                  </div>
-                  <div className="flex justify-between text-xs mt-1">
-                    <span>From</span>
-                    <span>To</span>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <Input
-                      type="text"
-                      value={priceMin}
-                      onChange={(e) => setPriceMin(Number(e.target.value))}
-                      className="w-1/2 px-2 py-1 border border-neutral-700 bg-[#232329] text-white rounded text-xs"
-                      placeholder="$100"
-                    />
-                    <Input
-                      type="text"
-                      value={priceMax}
-                      onChange={(e) => setPriceMax(Number(e.target.value))}
-                      className="w-1/2 px-2 py-1 border border-neutral-700 bg-[#232329] text-white rounded text-xs"
-                      placeholder="$500"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-        {/* System Filter */}
-        <div className="w-80">
-          <button
-            className="flex items-center justify-between w-full py-2 font-medium"
-            onClick={() => setOpenSystem((v) => !v)}
-          >
-            <span>System</span>
-            <MdExpandMore
-              className={`transition-transform ${
-                openSystem ? "rotate-180" : ""
-              }`}
-              size={22}
-            />
-          </button>
-          <AnimatePresence initial={false}>
-            {openSystem && (
-              <motion.div
-                key="system-content"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
-                style={{ overflow: "hidden" }}
-              >
-                <div className="pl-1 mt-2 flex flex-col gap-1">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={selectedWindows10}
-                      onChange={() => setSelectedWindows10((v) => !v)}
-                      className="accent-black"
-                    />
-                    <span className="text-sm">Windows 10</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={selectedWindows11}
-                      onChange={() => setSelectedWindows11((v) => !v)}
-                      className="accent-black"
-                    />
-                    <span className="text-sm">Windows 11</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={selectedAMD}
-                      onChange={() => setSelectedAMD((v) => !v)}
-                      className="accent-black"
-                    />
-                    <span className="text-sm">AMD</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={selectedIntel}
-                      onChange={() => setSelectedIntel((v) => !v)}
-                      className="accent-black"
-                    />
-                    <span className="text-sm">Intel</span>
-                  </label>
-                </div>
-              </motion.div>
-            )}
+        {/* Main content area placeholder */}
+        <div className="flex-1 py-5 px-7">
+          {/* View and Sort Controls */}
+          <div className="flex items-center gap-2 justify-between">
+            <ToggleGroup
+              type="single"
+              defaultValue="grid"
+              className="border bg-[#111111]"
+            >
+              <ToggleGroupItem value="grid">
+                <IoGridOutline />
+              </ToggleGroupItem>
+              <ToggleGroupItem value="list">
+                <CiGrid2H />
+              </ToggleGroupItem>
+            </ToggleGroup>
+
+            <div className="relative w-full">
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search for Matrix in Rust"
+                className="w-full placeholder:font-normal"
+              />
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="text-[14px] text-nowrap text-white flex items-center gap-2 cursor-pointer hover:text-gray-300 transition-all">
+                  <IoFilterSharp />
+                  <span className="text-gray-400">Sort by</span>
+                  <span className="text-gray-400">:</span>
+                  <span className="text-white font-medium">{sortOption}</span>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="text-white border bg-[#111111] ">
+                <DropdownMenuItem onClick={() => setSortOption("Relevance")}>
+                  Relevance
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setSortOption("Price: Low to High")}
+                >
+                  Price: Low to High
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setSortOption("Price: High to Low")}
+                >
+                  Price: High to Low
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setSortOption("Newest")}>
+                  Newest
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          {/* Product results would go here */}
+          {/* <div className="w-full h-[1px] border my-[10px]"></div> */}
+          <AnimatePresence mode="popLayout">
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-3">
+              {sortedProducts.map((product) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  transition={{ duration: 0.3 }}
+                  layout
+                >
+                  <ProductCard
+                    product={product}
+                    href={`/product/${product.id}`}
+                  />
+                </motion.div>
+              ))}
+            </div>
           </AnimatePresence>
         </div>
       </div>
-      {/* Main content area placeholder */}
-      <div className="flex-1 py-5 px-7">
-        {/* View and Sort Controls */}
-        <div className="flex items-center gap-2 justify-between">
-          <ToggleGroup
-            type="single"
-            defaultValue="grid"
-            className="border bg-[#111111]"
-          >
-            <ToggleGroupItem value="grid">
-              <IoGridOutline />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="list">
-              <CiGrid2H />
-            </ToggleGroupItem>
-          </ToggleGroup>
-
-          <div className="relative w-full">
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search for Matrix in Rust"
-              className="w-full placeholder:font-normal"
-            />
-          </div>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="text-[14px] text-nowrap text-white flex items-center gap-2 cursor-pointer hover:text-gray-300 transition-all">
-                <IoFilterSharp />
-                <span className="text-gray-400">Sort by</span>
-                <span className="text-gray-400">:</span>
-                <span className="text-white font-medium">{sortOption}</span>
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="text-white border bg-[#111111] ">
-              <DropdownMenuItem onClick={() => setSortOption("Relevance")}>
-                Relevance
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => setSortOption("Price: Low to High")}
-              >
-                Price: Low to High
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => setSortOption("Price: High to Low")}
-              >
-                Price: High to Low
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortOption("Newest")}>
-                Newest
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-        {/* Product results would go here */}
-        {/* <div className="w-full h-[1px] border my-[10px]"></div> */}
-        <AnimatePresence mode="popLayout">
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-3">
-            {sortedProducts.map((product) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-                layout
-              >
-                <ProductCard
-                  product={product}
-                  href={`/product/${product.id}`}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </AnimatePresence>
-      </div>
-    </section>
+      <Footer />
+    </>
   );
 }
