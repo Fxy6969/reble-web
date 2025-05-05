@@ -20,8 +20,10 @@ import { Button } from "@/components/ui/button";
 
 export default function ProductDetailPage({
   params,
+  searchParams,
 }: {
   params: { id: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
 }) {
   const product = products.find((p) => p.id === params.id);
   if (!product) return notFound();

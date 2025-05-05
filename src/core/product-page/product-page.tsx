@@ -27,13 +27,7 @@ import { Button } from "@/components/ui/button";
 import { products } from "@/core/product-page/products";
 import { Footer } from "@/core/footer";
 
-export default function ProductPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
-}) {
+export default function ProductPage() {
   const [openCategory, setOpenCategory] = useState(true);
   const [openPrice, setOpenPrice] = useState(true);
   const [openSystem, setOpenSystem] = useState(true);
