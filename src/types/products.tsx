@@ -1,3 +1,22 @@
+export type Product = {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  images: string[];
+  description?: string;
+  tags?: string[];
+  status?: string;
+  subscription?: {
+    [key: string]: number;
+  };
+  youtube?: string;
+  subscriptionsCount?: number;
+  category?: string;
+  systems?: string[];
+  href?: string;
+};
+
 export const products = [
   {
     id: "1",

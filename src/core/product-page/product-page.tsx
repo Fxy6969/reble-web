@@ -24,7 +24,7 @@ import { IoGridOutline } from "react-icons/io5";
 import { IoFilterSharp } from "react-icons/io5";
 import { ProductCard, Product } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
-import { products } from "@/core/product-page/products";
+import { products } from "@/types/products";
 import { Footer } from "@/core/footer";
 
 export default function ProductPage() {

@@ -2,21 +2,7 @@ import React from "react";
 import { Button } from "./button";
 import { FaShoppingCart, FaWindows } from "react-icons/fa";
 import Link from "next/link";
-
-export type Product = {
-  id: string;
-  name: string;
-  price: number;
-  image: string;
-  images: string[];
-  description?: string;
-  tags?: string[];
-  status?: string;
-  subscriptionsCount?: number;
-  category?: string;
-  systems?: string[];
-  href?: string;
-};
+import { Product } from "@/types/products";
 
 export function ProductCard({
   product,
