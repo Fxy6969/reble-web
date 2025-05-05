@@ -26,17 +26,14 @@ import { ProductCard, Product } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { products } from "@/core/product-page/products";
 import { Footer } from "@/core/footer";
-import { GetServerSidePropsContext } from "next";
-
-type ProductDetailPageProps = {
-  params: { [key: string]: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
-};
 
 export default function ProductPage({
   params,
   searchParams,
-}: ProductDetailPageProps) {
+}: {
+  params: { id: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
   const [openCategory, setOpenCategory] = useState(true);
   const [openPrice, setOpenPrice] = useState(true);
   const [openSystem, setOpenSystem] = useState(true);
