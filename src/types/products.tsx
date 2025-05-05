@@ -8,7 +8,7 @@ export type Product = {
   tags?: string[];
   status?: string;
   subscription?: {
-    [key: string]: number;
+    [key: string]: number | undefined;
   };
   youtube?: string;
   subscriptionsCount?: number;
@@ -56,7 +56,12 @@ export const products = [
     tags: ["undetected", "internal", "windows"],
     category: "Rust",
     systems: ["win10", "win11", "amd", "intel"],
-    subscription: ["1 Month", "3 Months", "6 Months", "1 Year"],
+    subscription: {
+      "1 Month": 9.99,
+      "3 Months": 24.99,
+      "6 Months": 44.99,
+      "1 Year": 79.99,
+    },
   },
   {
     id: "3",
@@ -71,7 +76,12 @@ export const products = [
     tags: ["updating", "internal", "windows"],
     category: "Rust",
     systems: ["win10", "win11", "amd", "intel"],
-    subscription: ["1 Month", "3 Months", "6 Months", "1 Year"],
+    subscription: {
+      "1 Month": 6.99,
+      "3 Months": 17.99,
+      "6 Months": 32.99,
+      "1 Year": 59.99,
+    },
   },
   {
     id: "4",
@@ -86,6 +96,11 @@ export const products = [
     tags: ["undetected", "internal", "windows"],
     category: "Spoofer",
     systems: ["win10", "win11", "amd", "intel"],
-    subscription: ["1 Month", "3 Months", "6 Months", "1 Year"],
+    subscription: {
+      "1 Month": 3.99,
+      "3 Months": 9.99,
+      "6 Months": 17.99,
+      "1 Year": 29.99,
+    },
   },
 ];
