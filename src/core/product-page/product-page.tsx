@@ -22,7 +22,7 @@ const defaultStyleFilter = "hover:font-medium transition-all cursor-pointer";
 import { CiGrid2H } from "react-icons/ci";
 import { IoGridOutline } from "react-icons/io5";
 import { IoFilterSharp } from "react-icons/io5";
-import { ProductCard, Product } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { products } from "@/types/products";
 import { Footer } from "@/core/footer";
