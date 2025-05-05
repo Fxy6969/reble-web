@@ -33,8 +33,8 @@ export default function Header() {
           <div className="bg-[#1E1E1E] rounded-full border-[1px] py-[0.3rem] pl-4 pr-1 shadow-[...]">
             <nav className="items-center gap-5 flex">
               <div className="items-center flex justify-center gap-5">
-                <NavItem href="/home" size={0} label="Home" />
-                <NavItem href="/products" size={0} label="Products" />
+                <NavItem href="/" size={0} label="Home" />
+                <NavItem href="/product" size={0} label="Products" />
                 <NavItem href="/faq" size={0} label="FAQ" />
                 <NavItem href="/community" size={0} label="Community" />
               </div>
