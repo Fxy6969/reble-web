@@ -61,7 +61,7 @@ export default function ProductClientComponent({
 
   return (
     <>
-      <div>
+      <div className="mb-50">
         <div className="relative flex w-full flex-col overflow-y-auto">
           <StickyBanner className="border-b bg-[#111111]">
             <p className="text-[14px] mx-0 max-w-[90%] text-white drop-shadow-md">

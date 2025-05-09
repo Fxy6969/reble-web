@@ -79,8 +79,6 @@ export default function ProductPage() {
     sortedProducts.sort((a, b) => a.price - b.price);
   } else if (sortOption === "Price: High to Low") {
     sortedProducts.sort((a, b) => b.price - a.price);
-  } else if (sortOption === "Newest") {
-    sortedProducts.sort((a, b) => b.id.localeCompare(a.id)); // Assuming id is incrementing or use a date field if available
   }
 
   console.log({
@@ -458,9 +456,6 @@ export default function ProductPage() {
                   onClick={() => setSortOption("Price: High to Low")}
                 >
                   Price: High to Low
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSortOption("Newest")}>
-                  Newest
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
