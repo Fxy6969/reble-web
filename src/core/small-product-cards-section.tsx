@@ -258,7 +258,7 @@ export default function SmallProductCardsSection() {
             asChild
             className="cursor-pointer border-border border-[1px] rounded-full bg-[#1E1E1E]"
           >
-            <Link href="#" className="font-semibold">
+            <Link href="/product" className="font-semibold">
               Browse All Products
             </Link>
           </Button>
